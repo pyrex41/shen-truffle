@@ -37,3 +37,5 @@ dest = Path("src/test/resources/kernel-tests") / v
 shutil.copytree(src / "tests", dest)
 for name, value in [("VERSION", v), ("EXPECTED_PASSES", tests), ("EXPECTED_PASSES_BARE", bare)]:
     (dest / name).write_text(f"{value}\n")
+anchor = "CERTIFIED = List.of("
+edit("src/main/java/com/github/ragnard/shen/tools/YggdrasilBuilder.java", anchor, anchor + f'"{v}", ')

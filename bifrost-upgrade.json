@@ -24,7 +24,7 @@
   ],
   "paths": [
     "src/main/resources",
-    "src/main/java/com/github/ragnard/shen/Kernels.java",
+    "src/main/java/com/github/ragnard/shen",
     "scripts/fetch-kernel.sh",
     "src/test/resources/kernel-tests"
   ]
