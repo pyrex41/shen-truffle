@@ -25,7 +25,9 @@ if not 0 < bare <= tests:
     raise SystemExit("review bare suite count")
 anchor = 'SUPPORTED = List.of('
 edit("src/main/java/com/github/ragnard/shen/Kernels.java", anchor, anchor + f'"{v}", ')
-anchor = '    43.7) echo'
+import json
+previous = json.loads(Path("bifrost-upgrade.json").read_text())["baseline"]
+anchor = f'    {previous}) echo'
 edit("scripts/fetch-kernel.sh", anchor, f"    {v}) echo {sha} ;;\n" + anchor)
 root = Path("src/main/resources")
 shutil.copytree(src / "klambda", root / "klambda" / v)

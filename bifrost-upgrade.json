@@ -1,11 +1,5 @@
 {
   "baseline": "43.7",
-  "digest": "55911dd95b719aa0eaeff8fbd926fcbbb9cfafab04dc01f6e283750b9461e487",
-  "stage": [
-    "python3",
-    "-B",
-    "port/bifrost/stage.py"
-  ],
   "build": [
     "mvn",
     "-B",
@@ -18,14 +12,22 @@
     "-Pshen",
     "verify"
   ],
-  "probe": [
-    "scripts/shen-truffle",
-    "script"
-  ],
+  "digest": "55911dd95b719aa0eaeff8fbd926fcbbb9cfafab04dc01f6e283750b9461e487",
   "paths": [
     "src/main/resources",
     "src/main/java/com/github/ragnard/shen",
     "scripts/fetch-kernel.sh",
-    "src/test/resources/kernel-tests"
+    "src/test/resources/kernel-tests",
+    "bifrost-upgrade.json"
+  ],
+  "probe": [
+    "scripts/shen-truffle",
+    "script"
+  ],
+  "rolling": true,
+  "stage": [
+    "python3",
+    "-B",
+    "port/bifrost/stage.py"
   ]
 }
