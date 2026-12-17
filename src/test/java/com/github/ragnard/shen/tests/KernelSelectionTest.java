@@ -46,6 +46,8 @@ class KernelSelectionTest {
         // 43.4's own dictionary cannot be accessed at size 1 (fixed in 43.5).
         int[] sizes = kernel.equals("43.4") ? new int[]{2, 5, 64} : new int[]{1, 2, 5, 64};
         try (ShenRuntime runtime = ShenRuntime.builder().kernel(kernel).standardLibrary(false).build()) {
+            assertEquals(runtime.eval("(hash [a 1 [2]] 97)").asLong(),
+                    runtime.eval("(hash [a 1.0 [2.0]] 97)").asLong());
             for (int size : sizes) {
                 runtime.eval("(set dict-test.*d* (shen.dict " + size + "))");
                 for (String key : KEYS)
